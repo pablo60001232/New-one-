@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout — SI HOUSE</title>
+<style>
+body {
+  background-color: #000000;
+  color: #001f3f;
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 20px;
+  line-height: 1.6;
+}
+header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+h1 {
+  font-size: 2.6em;
+  color: #ffff00;
+  margin: 0;
+  font-family: 'Arial Black', Impact, sans-serif;
+}
+.subheader {
+  font-size: 1.3em;
+  font-family: 'Georgia', serif;
+  color: #001f3f;
+  font-style: italic;
+  margin-top: 5px;
+}
+.container {
+  max-width: 600px;
+  margin: 0 auto;
+  background: #0a0a0a;
+  border: 2px solid #001f3f;
+  border-radius: 12px;
+  padding: 30px;
+  text-align: center;
+}
+.product-info {
+  margin-bottom: 25px;
+}
+.product-info h2 {
+  color: #ffff00;
+  margin: 0 0 8px;
+}
+.usd-price {
+  font-size: 1.4em;
+  color: #ffff00;
+  font-weight: bold;
+}
+.btc-amount {
+  font-size: 2em;
+  color: #ffff00;
+  font-weight: bold;
+  margin: 15px 0;
+}
+.instruction {
+  color: #aabbcc;
+  font-size: 1.15em;
+  margin: 20px 0 10px;
+}
+.address-box {
+  background: #111;
+  border: 1px solid #001f3f;
+  padding: 15px;
+  border-radius: 8px;
+  word-break: break-all;
+  font-family: monospace;
+  font-size: 1.1em;
+  color: #ffff00;
+  margin: 15px 0;
+}
+.qr-code {
+  margin: 20px 0;
+}
+.qr-code img {
+  border: 3px solid #001f3f;
+  border-radius: 8px;
+  background: white;
+  padding: 8px;
+}
+.steps {
+  text-align: left;
+  background: #111;
+  border-left: 4px solid #ffff00;
+  padding: 18px 20px;
+  margin-top: 25px;
+  border-radius: 0 8px 8px 0;
+  color: #aabbcc;
+}
+.steps ol {
+  margin: 0;
+  padding-left: 20px;
+}
+.steps li {
+  margin: 10px 0;
+  font-size: 1.05em;
+}
+.back-btn {
+  display: inline-block;
+  margin-top: 25px;
+  background: #001f3f;
+  color: #ffff00;
+  padding: 10px 24px;
+  text-decoration: none;
+  border-radius: 6px;
+  font-weight: bold;
+}
+.back-btn:hover {
+  background: #002a5a;
+}
+.loading {
+  color: #ffff00;
+  font-size: 1.2em;
+}
+.error {
+  color: #ff6b6b;
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>SI HOUSE</h1>
+  <div class="subheader">PAY ONLY IN BTC</div>
+</header>
+
+<div class="container">
+  <div id="content">
+    <div class="loading">Loading live Bitcoin price...</div>
+  </div>
+</div>
+
+<script>
+// ============================================================
+// CHANGE YOUR BTC ADDRESS HERE
+// ============================================================
+const BTC_ADDRESS = "bc1qsl26ffdva52wzqk8yjr4myl3aqap4fzl7yypf5"; // ← PUT YOUR REAL ADDRESS HERE
+// ============================================================
+
+async function loadCheckout() {
+  const stored = localStorage.getItem('selectedProduct');
+  if (!stored) {
+    document.getElementById('content').innerHTML = `
+      <div class="error">No product selected. Please go back and choose an item.</div>
+      <a href="index.html" class="back-btn">← Back to Shop</a>
+    `;
+    return;
+  }
+
+  const product = JSON.parse(stored);
+  const content = document.getElementById('content');
+
+  try {
+    const response = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd');
+    const data = await response.json();
+    const btcUsdPrice = data.bitcoin.usd;
+
+    if (!btcUsdPrice) throw new Error('Price not available');
+
+    const btcAmount = (product.price / btcUsdPrice).toFixed(8);
+
+    content.innerHTML = `
+      <div class="product-info">
+        <h2>${product.name}</h2>
+        <p style="color:#aabbcc; margin:5px 0;">${product.description}</p>
+        <div class="usd-price">\[ {product.price.toFixed(2)} USD</div>
+      </div>
+
+      <div class="btc-amount">${btcAmount} BTC</div>
+      <div style="color:#aabbcc; font-size:0.95em;">Live rate: 1 BTC ≈ \]{btcUsdPrice.toLocaleString()} USD</div>
+
+      <div class="instruction">pay the exact amount to the address below</div>
+
+      <div class="address-box">${BTC_ADDRESS}</div>
+
+      <div class="qr-code">
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(BTC_ADDRESS)}" alt="BTC QR Code">
+      </div>
+
+      <div class="steps">
+        <ol>
+          <li>pay the exact amount</li>
+          <li>after payment send a screenshot directly to me on telegram @caseydrops</li>
+          <li>and ill send you your infos in 10 mins.</li>
+        </ol>
+      </div>
+
+      <a href="index.html" class="back-btn">← Back to Products</a>
+    `;
+  } catch (err) {
+    content.innerHTML = `
+      <div class="error">Could not load live Bitcoin price. Please try again or check your connection.</div>
+      <p style="color:#aabbcc;">Product: ${product.name} — $${product.price.toFixed(2)} USD</p>
+      <a href="index.html" class="back-btn">← Back to Shop</a>
+    `;
+  }
+}
+
+loadCheckout();
+</script>
+</body>
+</html>

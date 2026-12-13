@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SI HOUSE</title>
+<style>
+body {
+  background-color: #000000;
+  color: #001f3f;
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 20px;
+  line-height: 1.5;
+}
+header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+h1 {
+  font-size: 3.2em;
+  color: #ffff00;
+  margin: 0;
+  font-family: 'Arial Black', Impact, sans-serif;
+  letter-spacing: 2px;
+}
+.subheader {
+  font-size: 1.6em;
+  font-family: 'Georgia', 'Times New Roman', serif;
+  color: #001f3f;
+  margin-top: 8px;
+  font-style: italic;
+}
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 25px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+.product-card {
+  background: #0a0a0a;
+  border: 2px solid #001f3f;
+  padding: 18px;
+  border-radius: 10px;
+  text-align: center;
+  transition: transform 0.2s;
+}
+.product-card:hover {
+  transform: translateY(-5px);
+  border-color: #ffff00;
+}
+.product-card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 6px;
+  background: #111;
+}
+.product-card h3 {
+  color: #ffff00;
+  margin: 12px 0 6px;
+  font-size: 1.25em;
+}
+.product-card p {
+  color: #aabbcc;
+  font-size: 0.92em;
+  min-height: 40px;
+  margin: 8px 0;
+}
+.price {
+  font-weight: bold;
+  color: #ffff00;
+  font-size: 1.3em;
+  margin: 10px 0;
+}
+.buy-btn {
+  background-color: #ffff00;
+  color: #000000;
+  border: none;
+  padding: 12px 28px;
+  font-size: 1.05em;
+  cursor: pointer;
+  border-radius: 6px;
+  margin-top: 8px;
+  font-weight: bold;
+  width: 100%;
+  transition: background 0.2s;
+}
+.buy-btn:hover {
+  background-color: #ffd700;
+}
+footer {
+  text-align: center;
+  margin-top: 50px;
+  color: #001f3f;
+  font-size: 0.9em;
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>SI HOUSE</h1>
+  <div class="subheader">PAY ONLY IN BTC</div>
+</header>
+
+<div class="products" id="products"></div>
+
+<footer>
+  SI HOUSE — All payments in Bitcoin only
+</footer>
+
+<script>
+// ============================================================
+// EASILY EDITABLE SECTION — Change everything below
+// ============================================================
+const products = [
+  { id: 1, name: "HIGH BALANCE CC", description: "Non VBV Non Region locked credit card in online format ( #/CVV/EXP/Address/Name/IP address ) with a guaranteed balance between 3K and 9k. Note: backed by a refund or replacement guarantee you also get my full support via telegram with your purchase. If you're a beginner it is strongly suggested you simply participate in an assisted cashout option where all work is done on my end and you don't handle or buy a card.", price: 60.00, image: "https://iili.io/ntQ2Yfj.png:" },
+  { id: 2, name: "HIGH BALANCE DEBIT", description: "Non VBV Non Region locked Debit Card in online format ( #/CVV/EXP/Address/Name/IP address ) with a guaranteed balance between 5k and 10k. Note: you get my full support via telegram with your purchase. This purchase is backed by a refund/replacment guarantee. If you're a beginner it is strongly suggested you simply participate in an assisted cashout option where all work is done on my end and you don't handle or buy a card.", price: 85.00, image: "https://iili.io/ntQ25ib.png" },
+  { id: 3, name: "PAYPAL LOG", description: "PayPal login with a guaranteed balance of 1k-2k. 2 step access is provided via the login to the attached email. Note: this purchase is back by a refund policy and my full support via telegram. If you're a beginner it is strongly suggested you simply participate in an assisted cashout option where all work is done on my end and you don't handle or buy a card.", price: 55.00, image: "https://iili.io/ntQ2RWu.png" },
+  { id: 4, name: "2026/27 CC TO BITCOIN METHOD", description: "Complete method including a High balance CC, a Non-KYC site for buying bitcoin, a swapping site and all needed apps and steps to complete the process. Guaranteed to make between 3k and 9k per time you do it (due to the fact it can be repeated with CC's from elsewhere there's a break off fee of 150$ BTC paid to me after the first time you hit/cashout with it)", price: 150.00, image: "https://iili.io/ntQ2Tb9.png" },
+  { id: 5, name: "FULLZ + ID SCAN", description: "Full SSN|Name|DOB|Address| With ID Scan. Guaranteed Above 600 On The Credit Score. Note: you get my full support via telegram with your purchase ( backed by a refund or replacement guarantee ).", price: 65.00, image: "https://iili.io/ntQ2gXn.png" },
+  { id: 6, name: "CHASE BANK", description: "Chase bank login with two step access provided via the email attached to the provided account. Guaranteed balance of 2k-5k inside. Note: you get my full support via telegram with your purchase ( backed by a refund or replacement guarantee )", price: 55.00, image: "https://iili.io/ntQ2jqJ.png" },
+  { id: 7, name: "MEDIUM BALANCE DEBIT", description: "Non VBV Non Region locked Debit Card in online format ( #/CVV/EXP/Address/Name/IP address ) with a guaranteed balance between 1K and 3K. Note: you get my full support via telegram with your purchase. This purchase is backed by a refund/replacment guarantee. If you're a beginner it is strongly suggested you simply participate in an assisted cashout option where all work is done on my end and you don't handle or buy a card.", price: 45.00, image: "https://iili.io/ntQ2NgR.png" },
+  { id: 8, name: "MEDIUM BALANCE CC", description: "Non VBV Non Region locked medium balance credit card in online format ( #/CVV/EXP/Address/Name/IP address ) with a guaranteed balance between 1k and 2k. Note: backed by a refund or replacement guarantee you also get my full support via telegram with your purchase. If you're a beginner it is strongly suggested you simply participate in an assisted cashout option where all work is done on my end and you don't handle or buy a card.", price: 55.00, image: "https://iili.io/ntQ2gXn.png" },
+  { id: 9, name: "EMV SOFTWARE", EMV Software ( MSR + ATR GOD). comes with with 20 min video tutors for cl0ning . This is intended for use with MSR and omni-key hardware it allows you to encode dump data (Track 1+2) on a blank or old debit. ATR god is used to encode the chip.", price: 120.00, image: "https://iili.io/ntQ2Tb9.png" },
+  { id: 10, name: "EVERYTHING I KNOW", description: "Includes everything from my CC to bitcoin method to my method for cashing out debits into cash balance ( normally gate kept ). As well as a complete tutorial on how I spam/gather my own cards along with prebuilt clones of amazon, eBay and other retailers which you can use to mass email and gather cards. This is all inclusive it also comes with some industry connections and contacts you wouldn't get anywhere else. Strictly for the experienced or those who are serious about their craft in general.", price: 1200.00, image: "https://iili.io/ntQ2Tb9.png" },
+  { id: 11, name: "OTP Lifetime BOT ", description: "live panel to intercept any codes from institutions on everything", price: 150.00, image: "https://iili.io/oT8uvKG.jpg" },
+  { id: 12, name: "Site sheet", description: "Site sheet for Cc’s, Bank Logs, Fullz (over 10sites)", price: 100.00, image: "https://iili.io/oT87kI2.jpg" },
+  { id: 13, name: "HOW TO SPAM TRUST WALLET ", description: "HOW TO SPAM TRUST WALLET ACCOUNT LOGS USING BOX SPAMMING. Note: backed by a refund or replacement guarantee you also get my full support via telegram with your purchase.", price: 115.00, image: "https://iili.io/oT8V93B.jpg" },
+  { id: 14, name: "2027 ULTIMATE BIN LIST ", description: "Contains over 40 fire BINS and few low security websites. Note: backed by a refund or replacement guarantee you also get my full support via telegram with your purchase.", price: 85.00, image: "https://iili.io/oT8X8Qa.jpg" },
+  { id: 15, name: "PNC ENROLL SAUCE + BINS ", description: "Good for apple pay, casinos, punching, gpay, cashapp", price: 100.00, image: "https://iili.io/oT8kyxI.jpg" }
+];
+// ============================================================
+
+function renderProducts() {
+  const container = document.getElementById('products');
+  products.forEach(product => {
+    const card = document.createElement('div');
+    card.className = 'product-card';
+    card.innerHTML = `
+      <img src="${product.image}" alt="${product.name}" onerror="this.src='https://via.placeholder.com/300x200/000000/ffff00?text=No+Image'">
+      <h3>${product.name}</h3>
+      <p>${product.description}</p>
+      <div class="price">$${product.price.toFixed(2)} USD</div>
+      <button class="buy-btn" onclick="buyProduct(${product.id})">Buy with BTC</button>
+    `;
+    container.appendChild(card);
+  });
+}
+
+function buyProduct(id) {
+  const product = products.find(p => p.id === id);
+  if (product) {
+    localStorage.setItem('selectedProduct', JSON.stringify(product));
+    window.location.href = 'checkout.html';
+  }
+}
+
+renderProducts();
+</script>
+</body>
+</html>
